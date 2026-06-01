@@ -1,0 +1,31 @@
+{
+  "name": "angular-ui",
+  "version": "1.0.0",
+  "description": "AngularJS frontend for School Management System",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 4200",
+    "test": "karma start karma.conf.js"
+  },
+  "dependencies": {
+    "angular": "^1.8.2",
+    "angular-route": "^1.8.2",
+    "angular-jwt": "^0.1.10"
+  },
+  "devDependencies": {
+    "jasmine-core": "^5.1.0",
+    "karma": "^6.4.2",
+    "karma-jasmine": "^5.1.0",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-coverage": "^2.2.0",
+    "karma-jasmine-html-reporter": "^2.1.0",
+    "angular-mocks": "^1.8.2"
+  },
+  "keywords": [
+    "angularjs",
+    "school-management",
+    "adonet"
+  ],
+  "author": "Nithin Reddy",
+  "license": "MIT"
+}

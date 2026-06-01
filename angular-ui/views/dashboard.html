@@ -1,0 +1,32 @@
+<div>
+    <h2>Student Dashboard ({{role}} View)</h2>
+    <button ng-click="logout()">Logout</button>
+    
+    <div ng-if="role === 'Teacher'">
+        <h3>Add New Student</h3>
+        <input ng-model="newStudent.name" placeholder="Name">
+        <input ng-model="newStudent.age" type="number" placeholder="Age">
+        <input ng-model="newStudent.course" placeholder="Course">
+        <button ng-click="addStudent()">Add Student</button>
+        <p class="success" ng-if="message">{{message}}</p>
+    </div>
+    
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Age</th><th>Course</th>
+                <th ng-if="role === 'Teacher'">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="s in students">
+                <td>{{s.id}}</td>
+                <td>{{s.name}}</td>
+                <td>{{s.age}}</td>
+                <td>{{s.course}}</td>
+                <td ng-if="role === 'Teacher'">
+                    <button ng-click="deleteStudent(s.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
