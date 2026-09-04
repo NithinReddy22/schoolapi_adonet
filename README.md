@@ -1,4 +1,4 @@
-# 🎓 School Management System — High-Performance ADO.NET Architecture
+# School Management System — High-Performance ADO.NET Architecture
 
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%2F%2010.0-512BD4.svg?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![C#](https://img.shields.io/badge/C%23-12.0-239120.svg?logo=c-sharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
@@ -11,56 +11,56 @@ A high-throughput enterprise school and student management system built with ASP
 
 ---
 
-## 📌 Architecture Overview
+## Architecture Overview
 
 ```mermaid
 flowchart TD
-    subgraph Client ["Client Presentation Layer"]
-        UI[AngularJS SPA Frontend]
-        Auth[JWT Token Interceptor]
-    end
+ subgraph Client ["Client Presentation Layer"]
+ UI[AngularJS SPA Frontend]
+ Auth[JWT Token Interceptor]
+ end
 
-    subgraph API ["ASP.NET Core Web API Layer"]
-        Controllers[Student & Auth Controllers]
-        Filters[JWT Bearer & Role Filters]
-        DTOs[Data Transfer Objects]
-    end
+ subgraph API ["ASP.NET Core Web API Layer"]
+ Controllers[Student & Auth Controllers]
+ Filters[JWT Bearer & Role Filters]
+ DTOs[Data Transfer Objects]
+ end
 
-    subgraph Data ["Data Access Layer (Raw ADO.NET)"]
-        Conn[SQL Connection Pool]
-        Cmd[Parameterized SQL Commands]
-        Reader[SqlDataReader Streaming]
-    end
+ subgraph Data ["Data Access Layer (Raw ADO.NET)"]
+ Conn[SQL Connection Pool]
+ Cmd[Parameterized SQL Commands]
+ Reader[SqlDataReader Streaming]
+ end
 
-    subgraph DB ["Database Engine"]
-        SQL[(Microsoft SQL Server)]
-    end
+ subgraph DB ["Database Engine"]
+ SQL[(Microsoft SQL Server)]
+ end
 
-    UI --> Auth --> Controllers
-    Controllers --> Filters --> DTOs
-    DTOs --> Cmd
-    Cmd <--> Conn
-    Conn <--> SQL
-    SQL --> Reader --> DTOs
+ UI --> Auth --> Controllers
+ Controllers --> Filters --> DTOs
+ DTOs --> Cmd
+ Cmd <--> Conn
+ Conn <--> SQL
+ SQL --> Reader --> DTOs
 ```
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 - **Direct ADO.NET Pipeline**: Bypasses ORM overhead using direct parameterized `SqlCommand` execution for maximum throughput and explicit query optimization.
 - **SQL Injection Prevention**: 100% parameterized SQL queries protecting all dynamic student filters and authentication lookups.
 - **Role-Based Access Control (RBAC)**:
-  - **Teachers**: Full CRUD capability (Create, Read, Update, Delete students).
-  - **Students**: Read-only directory access.
+ - **Teachers**: Full CRUD capability (Create, Read, Update, Delete students).
+ - **Students**: Read-only directory access.
 - **Cryptographic Security**: SHA-256 password hashing with salt verification and stateless JWT token issuance.
 - **Comprehensive Test Suite**:
-  - Backend unit testing with **xUnit** and **Moq**.
-  - Frontend component and routing tests with **Karma** and **Jasmine**.
+ - Backend unit testing with **xUnit** and **Moq**.
+ - Frontend component and routing tests with **Karma** and **Jasmine**.
 
 ---
 
-## 🗄️ Database Schema & Setup
+## Database Schema & Setup
 
 The database script is located in `SQLQuery2.sql`:
 
@@ -71,25 +71,25 @@ USE SchoolDB_ADONET;
 GO
 
 CREATE TABLE Users (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    Name NVARCHAR(100) NOT NULL,
-    Dob DATE NOT NULL,
-    Designation NVARCHAR(50) NOT NULL,
-    Email NVARCHAR(100) UNIQUE NOT NULL,
-    PasswordHash NVARCHAR(256) NOT NULL
+ Id INT IDENTITY(1,1) PRIMARY KEY,
+ Name NVARCHAR(100) NOT NULL,
+ Dob DATE NOT NULL,
+ Designation NVARCHAR(50) NOT NULL,
+ Email NVARCHAR(100) UNIQUE NOT NULL,
+ PasswordHash NVARCHAR(256) NOT NULL
 );
 
 CREATE TABLE Students (
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    Name NVARCHAR(100) NOT NULL,
-    Age INT NOT NULL,
-    Course NVARCHAR(100) NOT NULL
+ Id INT IDENTITY(1,1) PRIMARY KEY,
+ Name NVARCHAR(100) NOT NULL,
+ Age INT NOT NULL,
+ Course NVARCHAR(100) NOT NULL
 );
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -107,14 +107,14 @@ Update `SchoolAPI_ADONET/appsettings.json`:
 
 ```json
 {
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost;Database=SchoolDB_ADONET;Trusted_Connection=True;TrustServerCertificate=True;"
-  },
-  "Jwt": {
-    "Key": "YourSuperSecretJWTKeyHereThatIsAtLeast32BytesLong!",
-    "Issuer": "SchoolAPI",
-    "Audience": "SchoolClient"
-  }
+ "ConnectionStrings": {
+ "DefaultConnection": "Server=localhost;Database=SchoolDB_ADONET;Trusted_Connection=True;TrustServerCertificate=True;"
+ },
+ "Jwt": {
+ "Key": "YourSuperSecretJWTKeyHereThatIsAtLeast32BytesLong!",
+ "Issuer": "SchoolAPI",
+ "Audience": "SchoolClient"
+ }
 }
 ```
 
@@ -140,7 +140,7 @@ Navigate to `http://localhost:4200`.
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run backend xUnit test suite
@@ -153,6 +153,6 @@ npm test
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
